@@ -1,0 +1,966 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{customer}-{company}-{date}",
+ "creation": "2025-10-08 16:10:38.330350",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "column_break_tnns",
+  "date",
+  "customer_details_section",
+  "customer",
+  "customer_name",
+  "customer_type",
+  "is_internal_customer",
+  "column_break_adna",
+  "territory",
+  "mobile",
+  "section_break_hgyp",
+  "product_packaging_cleanliness_and_quality",
+  "product_packaging_cleanliness_and_quality_notes",
+  "state_of_the_products_when_they_reach_you",
+  "state_of_the_products_when_they_reach_you_notes",
+  "meet_required_needs",
+  "meet_required_needs_notes",
+  "meeting_needs_in_a_timely_manner",
+  "meeting_needs_in_a_timely_manner_notes",
+  "distribution_and_collection_system",
+  "distribution_and_collection_system_notes",
+  "speed_of_problem_solving",
+  "speed_of_problem_solving_notes",
+  "column_break_kuot",
+  "product_prices_to_the_consumer",
+  "product_prices_to_the_consumer_notes",
+  "discount_rates_granted_to_you",
+  "discount_rates_granted_to_you_notes",
+  "regular_sales_representative_visits",
+  "regular_sales_representative_visits_notes",
+  "regularity_of_sales_supervisor_visits",
+  "regularity_of_sales_supervisor_visits_notes",
+  "consumer_satisfaction_with_products",
+  "consumer_satisfaction_with_products_notes",
+  "billing_system_and_its_accuracy",
+  "billing_system_and_its_accuracy_notes",
+  "satisfaction_ratings_internal_customer_section",
+  "completion_of_documents_and_data_ent_with_the_goods",
+  "completion_of_documents_and_data_ent_with_the_goods_note",
+  "timely_fulfillment_of_internal_requests",
+  "timely_fulfillment_of_internal_requests_note",
+  "quick_problem_resolution",
+  "quick_problem_resolution_note",
+  "column_break_ijhy",
+  "condition_and_quality_of_the_goods_and_packages_received",
+  "condition_and_quality_of_the_goods_and_packages_received_note",
+  "accessible_support_and_prompt_document_related_communication",
+  "accessible_support_and_prompt_document_communication_note",
+  "satisfaction_ratings_export_section",
+  "dd",
+  "quality_of_different_items",
+  "quality_of_different_items_note",
+  "diversity_of_products",
+  "diversity_of_products_note",
+  "quality_of_packaging",
+  "quality_of_packaging_note",
+  "related_certification",
+  "related_certification_note",
+  "ddd",
+  "monthly_offers",
+  "monthly_offers_note",
+  "flexibility_in_orders",
+  "flexibility_in_orders_note",
+  "feedback_on_quality",
+  "feedback_on_quality_note",
+  "general_issues",
+  "general_issues_note",
+  "column_break_wwoo",
+  "dddf",
+  "timely",
+  "timely_note",
+  "relevant_information",
+  "relevant_information_note",
+  "required_quality_management_certificates",
+  "required_quality_management_certificates_note",
+  "ddf",
+  "reliability_on_delivery_times",
+  "reliability_on_delivery_times_note",
+  "reliability_of_quantities",
+  "reliability_of_quantities_note",
+  "information_on_status_of_order",
+  "information_on_status_of_order_note",
+  "all_required_documentation_invoice_packing_list_etc",
+  "all_required_documentation_invoice_packing_list_etc_note",
+  "sdaf",
+  "prices__competitiveness",
+  "prices__competitiveness_note",
+  "flexibility",
+  "flexibility_note",
+  "information_on_balance",
+  "information_on_balance_note",
+  "satisfaction_ratings_naturetex_section",
+  "ad",
+  "sewing_quality_of_ready_made_garments",
+  "sewing_quality_of_ready_made_garments_note",
+  "sewing_quality_of_dolls",
+  "sewing_quality_of_dolls_note",
+  "quality_of_fabric__color",
+  "quality_of_fabric__color_note",
+  "quality_of_packing",
+  "quality_of_packing_note",
+  "quality_of_shipping_related_issues",
+  "quality_of_shipping_related_issues_note",
+  "quality_of_certification_related_issues",
+  "quality_of_certification_related_issues_note",
+  "sssxcxz",
+  "prices_and_competitiveness",
+  "prices_and_competitiveness_note",
+  "flexibility_about",
+  "flexibility_about_note",
+  "sdaxlkjh",
+  "flexibility_patternlap_dipssamples",
+  "flexibility_patternlap_dipssamples_note",
+  "lead_time_and_quality",
+  "lead_time_and_quality_note",
+  "column_break_ydvw",
+  "dfgd",
+  "offers",
+  "offers_note",
+  "orders_confirmation",
+  "orders_confirmation_note",
+  "general_issue",
+  "general_issue_note",
+  "regular_reports_weekly_monthly",
+  "regular_reports_weekly_monthly_note",
+  "wrdwd",
+  "reliability_on_confirmed_delivery_times",
+  "reliability_on_confirmed_delivery_times_note",
+  "reliability_on_ordered_quantities",
+  "reliability_on_ordered_quantities_note",
+  "information_on_status_of_orders",
+  "information_on_status_of_orders_note",
+  "documentation_of_deliveries",
+  "documentation_of_deliveries_note",
+  "suggestions_to_improve_the_service_section",
+  "suggestions",
+  "dis",
+  "dissatisfaction_reasons"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_filter": 1,
+   "in_standard_filter": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_adna",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_tnns",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_details_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Details"
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.customer_type != 'Export' && doc.is_internal_customer == 0 && doc.company != \"Naturetex\"",
+   "fieldname": "section_break_hgyp",
+   "fieldtype": "Section Break",
+   "label": "Satisfaction Ratings"
+  },
+  {
+   "fetch_from": "customer.territory",
+   "fieldname": "territory",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Territory",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "customer.mobile_no",
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "product_packaging_cleanliness_and_quality",
+   "fieldtype": "Rating",
+   "label": "Product Packaging Cleanliness and Quality",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "state_of_the_products_when_they_reach_you",
+   "fieldtype": "Rating",
+   "label": "State of the Products When They Reach You",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "fieldname": "column_break_kuot",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "meet_required_needs",
+   "fieldtype": "Rating",
+   "label": "Meet Required Needs",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "meeting_needs_in_a_timely_manner",
+   "fieldtype": "Rating",
+   "label": "Meeting Needs in a Timely Manner",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "product_prices_to_the_consumer",
+   "fieldtype": "Rating",
+   "label": "Product Prices to The Consumer",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "discount_rates_granted_to_you",
+   "fieldtype": "Rating",
+   "label": "Discount Rates Granted to You",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "regular_sales_representative_visits",
+   "fieldtype": "Rating",
+   "label": "Regular Sales Representative Visits",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "regularity_of_sales_supervisor_visits",
+   "fieldtype": "Rating",
+   "label": "Regularity of Sales Supervisor Visits",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "consumer_satisfaction_with_products",
+   "fieldtype": "Rating",
+   "label": "Consumer Satisfaction with Products",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "distribution_and_collection_system",
+   "fieldtype": "Rating",
+   "label": "Distribution and Collection System",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "billing_system_and_its_accuracy",
+   "fieldtype": "Rating",
+   "label": "Billing System and its Accuracy",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "speed_of_problem_solving",
+   "fieldtype": "Rating",
+   "label": "Speed of Problem Solving",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "product_packaging_cleanliness_and_quality_notes",
+   "fieldtype": "Data",
+   "label": "Product Packaging Cleanliness and Quality Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "state_of_the_products_when_they_reach_you_notes",
+   "fieldtype": "Data",
+   "label": "State of the Products When They Reach You Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "meet_required_needs_notes",
+   "fieldtype": "Data",
+   "label": "Meet Required Needs Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "meeting_needs_in_a_timely_manner_notes",
+   "fieldtype": "Data",
+   "label": "Meeting Needs in a Timely Manner Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "distribution_and_collection_system_notes",
+   "fieldtype": "Data",
+   "label": "Distribution and Collection System Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "speed_of_problem_solving_notes",
+   "fieldtype": "Data",
+   "label": "Speed of Problem Solving Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "product_prices_to_the_consumer_notes",
+   "fieldtype": "Data",
+   "label": "Product Prices to The Consumer Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "discount_rates_granted_to_you_notes",
+   "fieldtype": "Data",
+   "label": "Discount Rates Granted to You Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "regular_sales_representative_visits_notes",
+   "fieldtype": "Data",
+   "label": "Regular Sales Representative Visits Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "regularity_of_sales_supervisor_visits_notes",
+   "fieldtype": "Data",
+   "label": "Regularity of Sales Supervisor Visits Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "consumer_satisfaction_with_products_notes",
+   "fieldtype": "Data",
+   "label": "Consumer Satisfaction with Products Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "billing_system_and_its_accuracy_notes",
+   "fieldtype": "Data",
+   "label": "Billing System and its Accuracy Notes"
+  },
+  {
+   "fieldname": "dis",
+   "fieldtype": "Section Break",
+   "label": "If your satisfaction level or our services are less than the required level, what are the reasons?"
+  },
+  {
+   "fieldname": "dissatisfaction_reasons",
+   "fieldtype": "Small Text",
+   "label": "Dissatisfaction Reasons"
+  },
+  {
+   "fieldname": "suggestions_to_improve_the_service_section",
+   "fieldtype": "Section Break",
+   "label": "Suggestions to improve the service"
+  },
+  {
+   "fieldname": "suggestions",
+   "fieldtype": "Small Text",
+   "label": "Suggestions"
+  },
+  {
+   "default": "0",
+   "fetch_from": "customer.is_internal_customer",
+   "fieldname": "is_internal_customer",
+   "fieldtype": "Check",
+   "label": "Is Internal Customer",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1 && doc.company != \"Naturetex\"",
+   "fieldname": "satisfaction_ratings_internal_customer_section",
+   "fieldtype": "Section Break",
+   "label": "Satisfaction Ratings (Internal Customer)"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "completion_of_documents_and_data_ent_with_the_goods",
+   "fieldtype": "Rating",
+   "label": "Completion of documents and data ent with the Goods",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "completion_of_documents_and_data_ent_with_the_goods_note",
+   "fieldtype": "Data",
+   "label": "Completion of documents and data ent with the Goods Note"
+  },
+  {
+   "fieldname": "column_break_ijhy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "condition_and_quality_of_the_goods_and_packages_received",
+   "fieldtype": "Rating",
+   "label": "Condition and Quality of the Goods and Packages Received",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "condition_and_quality_of_the_goods_and_packages_received_note",
+   "fieldtype": "Data",
+   "label": "Condition and quality of the goods and packages received Note"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "timely_fulfillment_of_internal_requests",
+   "fieldtype": "Rating",
+   "label": "Timely fulfillment of internal requests",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "timely_fulfillment_of_internal_requests_note",
+   "fieldtype": "Data",
+   "label": "Timely fulfillment of internal requests note"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "accessible_support_and_prompt_document_related_communication",
+   "fieldtype": "Rating",
+   "label": "Accessible support and prompt document related communication",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "accessible_support_and_prompt_document_communication_note",
+   "fieldtype": "Data",
+   "label": "Accessible support and prompt document communication note"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "quick_problem_resolution",
+   "fieldtype": "Rating",
+   "label": "Quick problem resolution",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "quick_problem_resolution_note",
+   "fieldtype": "Data",
+   "label": "Quick problem resolution note"
+  },
+  {
+   "fetch_from": "customer.customer_type",
+   "fieldname": "customer_type",
+   "fieldtype": "Select",
+   "label": "Customer Type",
+   "options": "\nLocal\nExport\nCompany\nIndividual",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.customer_type == 'Export' && doc.is_internal_customer == 0 && doc.company != \"Naturetex\"",
+   "fieldname": "satisfaction_ratings_export_section",
+   "fieldtype": "Section Break",
+   "label": "Satisfaction Ratings (Export)"
+  },
+  {
+   "fieldname": "dd",
+   "fieldtype": "Heading",
+   "label": "Quality of products:-"
+  },
+  {
+   "fieldname": "quality_of_different_items",
+   "fieldtype": "Rating",
+   "label": "Quality of different items"
+  },
+  {
+   "fieldname": "quality_of_different_items_note",
+   "fieldtype": "Data",
+   "label": "Quality of different items Note"
+  },
+  {
+   "fieldname": "diversity_of_products",
+   "fieldtype": "Rating",
+   "label": "Diversity of Products"
+  },
+  {
+   "fieldname": "diversity_of_products_note",
+   "fieldtype": "Data",
+   "label": "Diversity of Products Note"
+  },
+  {
+   "fieldname": "quality_of_packaging",
+   "fieldtype": "Rating",
+   "label": "Quality of packaging"
+  },
+  {
+   "fieldname": "quality_of_packaging_note",
+   "fieldtype": "Data",
+   "label": "Quality of packaging Note"
+  },
+  {
+   "fieldname": "column_break_wwoo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "related_certification",
+   "fieldtype": "Rating",
+   "label": "Related certification"
+  },
+  {
+   "fieldname": "related_certification_note",
+   "fieldtype": "Data",
+   "label": "Related certification note"
+  },
+  {
+   "fieldname": "ddd",
+   "fieldtype": "Heading",
+   "label": "Communication:-"
+  },
+  {
+   "fieldname": "monthly_offers",
+   "fieldtype": "Rating",
+   "label": "Monthly Offers"
+  },
+  {
+   "fieldname": "monthly_offers_note",
+   "fieldtype": "Data",
+   "label": "Monthly Offers note"
+  },
+  {
+   "fieldname": "flexibility_in_orders",
+   "fieldtype": "Rating",
+   "label": "Flexibility in orders"
+  },
+  {
+   "fieldname": "flexibility_in_orders_note",
+   "fieldtype": "Data",
+   "label": "Flexibility in orders note"
+  },
+  {
+   "fieldname": "feedback_on_quality",
+   "fieldtype": "Rating",
+   "label": "Feedback on quality"
+  },
+  {
+   "fieldname": "feedback_on_quality_note",
+   "fieldtype": "Data",
+   "label": "Feedback on quality note"
+  },
+  {
+   "fieldname": "general_issues",
+   "fieldtype": "Rating",
+   "label": "General issues"
+  },
+  {
+   "fieldname": "general_issues_note",
+   "fieldtype": "Data",
+   "label": "General issues note"
+  },
+  {
+   "fieldname": "dddf",
+   "fieldtype": "Heading",
+   "label": "Annual Planning:-"
+  },
+  {
+   "fieldname": "timely",
+   "fieldtype": "Rating",
+   "label": "Timely"
+  },
+  {
+   "fieldname": "timely_note",
+   "fieldtype": "Data",
+   "label": "Timely note"
+  },
+  {
+   "fieldname": "relevant_information",
+   "fieldtype": "Rating",
+   "label": "Relevant Information"
+  },
+  {
+   "fieldname": "relevant_information_note",
+   "fieldtype": "Data",
+   "label": "Relevant Information note"
+  },
+  {
+   "fieldname": "required_quality_management_certificates",
+   "fieldtype": "Rating",
+   "label": "Required quality management certificates"
+  },
+  {
+   "fieldname": "required_quality_management_certificates_note",
+   "fieldtype": "Data",
+   "label": "Required quality management certificates note"
+  },
+  {
+   "fieldname": "ddf",
+   "fieldtype": "Heading",
+   "label": "Deliveries:-"
+  },
+  {
+   "fieldname": "reliability_on_delivery_times",
+   "fieldtype": "Rating",
+   "label": "Reliability on delivery times"
+  },
+  {
+   "fieldname": "reliability_on_delivery_times_note",
+   "fieldtype": "Data",
+   "label": "Reliability on delivery times note"
+  },
+  {
+   "fieldname": "reliability_of_quantities",
+   "fieldtype": "Rating",
+   "label": "Reliability of quantities"
+  },
+  {
+   "fieldname": "reliability_of_quantities_note",
+   "fieldtype": "Data",
+   "label": "Reliability of quantities note"
+  },
+  {
+   "fieldname": "information_on_status_of_order",
+   "fieldtype": "Rating",
+   "label": "Information on status of order"
+  },
+  {
+   "fieldname": "information_on_status_of_order_note",
+   "fieldtype": "Data",
+   "label": "Information on status of order note"
+  },
+  {
+   "fieldname": "all_required_documentation_invoice_packing_list_etc",
+   "fieldtype": "Rating",
+   "label": "All required documentation (invoice, packing list etc)"
+  },
+  {
+   "fieldname": "all_required_documentation_invoice_packing_list_etc_note",
+   "fieldtype": "Data",
+   "label": "All required documentation (invoice, packing list etc) note"
+  },
+  {
+   "fieldname": "sdaf",
+   "fieldtype": "Heading",
+   "label": "Prices/Financials:"
+  },
+  {
+   "fieldname": "prices__competitiveness",
+   "fieldtype": "Rating",
+   "label": "Prices / Competitiveness"
+  },
+  {
+   "fieldname": "prices__competitiveness_note",
+   "fieldtype": "Data",
+   "label": "Prices / Competitiveness note"
+  },
+  {
+   "fieldname": "flexibility",
+   "fieldtype": "Rating",
+   "label": "Flexibility"
+  },
+  {
+   "fieldname": "flexibility_note",
+   "fieldtype": "Data",
+   "label": "Flexibility note"
+  },
+  {
+   "fieldname": "information_on_balance",
+   "fieldtype": "Rating",
+   "label": "Information on balance"
+  },
+  {
+   "fieldname": "information_on_balance_note",
+   "fieldtype": "Data",
+   "label": "Information on balance note"
+  },
+  {
+   "depends_on": "eval:doc.company == \"Naturetex\"",
+   "fieldname": "satisfaction_ratings_naturetex_section",
+   "fieldtype": "Section Break",
+   "label": "Satisfaction Ratings (Naturetex)"
+  },
+  {
+   "fieldname": "ad",
+   "fieldtype": "Heading",
+   "label": "Quality:-"
+  },
+  {
+   "depends_on": "eval:doc.company == \"Naturetex\"",
+   "fieldname": "sewing_quality_of_ready_made_garments",
+   "fieldtype": "Rating",
+   "label": "Sewing quality of ready made garments",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "sewing_quality_of_ready_made_garments_note",
+   "fieldtype": "Data",
+   "label": "Sewing quality of ready made garments note"
+  },
+  {
+   "fieldname": "sewing_quality_of_dolls",
+   "fieldtype": "Rating",
+   "label": "Sewing quality of dolls",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "sewing_quality_of_dolls_note",
+   "fieldtype": "Data",
+   "label": "Sewing quality of dolls note"
+  },
+  {
+   "fieldname": "quality_of_fabric__color",
+   "fieldtype": "Rating",
+   "label": "Quality of fabric / color",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "quality_of_fabric__color_note",
+   "fieldtype": "Data",
+   "label": "Quality of fabric / color note"
+  },
+  {
+   "fieldname": "column_break_ydvw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quality_of_packing",
+   "fieldtype": "Rating",
+   "label": "Quality of packing",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "quality_of_packing_note",
+   "fieldtype": "Data",
+   "label": "Quality of packing note"
+  },
+  {
+   "fieldname": "quality_of_shipping_related_issues",
+   "fieldtype": "Rating",
+   "label": "Quality of shipping related issues",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "quality_of_shipping_related_issues_note",
+   "fieldtype": "Data",
+   "label": "Quality of shipping related issues note"
+  },
+  {
+   "fieldname": "quality_of_certification_related_issues",
+   "fieldtype": "Rating",
+   "label": "Quality of certification related issues",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "quality_of_certification_related_issues_note",
+   "fieldtype": "Data",
+   "label": "Quality of certification related issues note"
+  },
+  {
+   "fieldname": "dfgd",
+   "fieldtype": "Heading",
+   "label": "Communication:-"
+  },
+  {
+   "fieldname": "offers",
+   "fieldtype": "Rating",
+   "label": "Offers",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "offers_note",
+   "fieldtype": "Data",
+   "label": "Offers note"
+  },
+  {
+   "fieldname": "orders_confirmation",
+   "fieldtype": "Rating",
+   "label": "Orders confirmation",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "orders_confirmation_note",
+   "fieldtype": "Data",
+   "label": "Orders confirmation note"
+  },
+  {
+   "fieldname": "general_issue",
+   "fieldtype": "Rating",
+   "label": "General issue",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "general_issue_note",
+   "fieldtype": "Data",
+   "label": "General issue note"
+  },
+  {
+   "fieldname": "regular_reports_weekly_monthly",
+   "fieldtype": "Rating",
+   "label": "Regular reports (weekly, monthly)",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "regular_reports_weekly_monthly_note",
+   "fieldtype": "Data",
+   "label": "Regular reports (weekly, monthly) note"
+  },
+  {
+   "fieldname": "wrdwd",
+   "fieldtype": "Heading",
+   "label": "Deliveries:-"
+  },
+  {
+   "fieldname": "reliability_on_confirmed_delivery_times",
+   "fieldtype": "Rating",
+   "label": "Reliability on Confirmed Delivery Times",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "reliability_on_confirmed_delivery_times_note",
+   "fieldtype": "Data",
+   "label": "Reliability on Confirmed Delivery Times Note"
+  },
+  {
+   "fieldname": "reliability_on_ordered_quantities",
+   "fieldtype": "Rating",
+   "label": "Reliability on Ordered Quantities",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "reliability_on_ordered_quantities_note",
+   "fieldtype": "Data",
+   "label": "Reliability on Ordered Quantities Note"
+  },
+  {
+   "fieldname": "information_on_status_of_orders",
+   "fieldtype": "Rating",
+   "label": "Information on status of orders",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "information_on_status_of_orders_note",
+   "fieldtype": "Data",
+   "label": "Information on status of orders Note"
+  },
+  {
+   "fieldname": "documentation_of_deliveries",
+   "fieldtype": "Rating",
+   "label": "Documentation of deliveries",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "documentation_of_deliveries_note",
+   "fieldtype": "Data",
+   "label": "Documentation of deliveries Note"
+  },
+  {
+   "fieldname": "sssxcxz",
+   "fieldtype": "Heading",
+   "label": "Prices / Offers:-"
+  },
+  {
+   "fieldname": "prices_and_competitiveness",
+   "fieldtype": "Rating",
+   "label": "Prices and Competitiveness",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "prices_and_competitiveness_note",
+   "fieldtype": "Data",
+   "label": "Prices and Competitiveness Note"
+  },
+  {
+   "fieldname": "flexibility_about",
+   "fieldtype": "Rating",
+   "label": "Flexibility about",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "flexibility_about_note",
+   "fieldtype": "Data",
+   "label": "Flexibility about Note"
+  },
+  {
+   "fieldname": "sdaxlkjh",
+   "fieldtype": "Heading",
+   "label": "Development:-"
+  },
+  {
+   "fieldname": "flexibility_patternlap_dipssamples",
+   "fieldtype": "Rating",
+   "label": "Flexibility (pattern,lap dips,samples)",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "flexibility_patternlap_dipssamples_note",
+   "fieldtype": "Data",
+   "label": "Flexibility (pattern,lap dips,samples) Note"
+  },
+  {
+   "fieldname": "lead_time_and_quality",
+   "fieldtype": "Rating",
+   "label": "Lead time and quality",
+   "mandatory_depends_on": "eval:doc.company == \"Naturetex\""
+  },
+  {
+   "fieldname": "lead_time_and_quality_note",
+   "fieldtype": "Data",
+   "label": "Lead time and quality Note"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-18 08:54:26.696465",
+ "modified_by": "Administrator",
+ "module": "Customer Satisfaction",
+ "name": "Local Customer Satisfaction",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

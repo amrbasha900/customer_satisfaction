@@ -1,0 +1,641 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Customer Satisfaction Survey") }}{% endblock %}
+
+{% block head_include %}
+<!-- Google Fonts - Cairo for Arabic and Latin -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block page_content %}
+<div class="container my-5">
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        <i class="fa fa-exclamation-circle"></i> {{ error }}
+    </div>
+    {% else %}
+    <div class="satisfaction-form-container">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <!-- Language Switcher -->
+            <div class="mb-3 language-switcher">
+                <button type="button" class="btn btn-sm btn-outline-primary me-2" id="lang-en">English</button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="lang-ar">العربية</button>
+            </div>
+            <h1 class="display-4 text-primary mb-3">{{ _("Customer Satisfaction Survey") }}</h1>
+            <p class="lead text-muted">{{ _("We value your feedback and strive to improve our services") }}</p>
+        </div>
+
+        <!-- Customer Info Card -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title mb-3"><i class="fa fa-user"></i> {{ _("Customer Information") }}</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>{{ _("Name") }}:</strong> {{ customer_name }}</p>
+                        <p><strong>{{ _("Customer ID") }}:</strong> {{ customer }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>{{ _("Territory") }}:</strong> {{ territory or _('N/A') }}</p>
+                        <p><strong>{{ _("Mobile") }}:</strong> {{ mobile_no or _('N/A') }}</p>
+                    </div>
+                    {% if is_internal_customer %}
+                    <div class="col-12 mt-2">
+                        <span class="badge bg-info">{{ _("Internal Customer") }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Satisfaction Form -->
+        <form id="satisfaction-form" class="needs-validation" novalidate>
+            <input type="hidden" id="token" value="{{ frappe.form_dict.token | e }}">
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fa fa-star"></i> {{ _("Rate Our Services") }}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="rating-instructions mb-4">
+                        <p class="text-muted mb-3">{{ _("Please rate the following aspects of our service:") }}</p>
+                        <div class="rating-scale d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                            <div class="rating-item text-center">
+                                <div class="rating-number fw-bold text-danger">1</div>
+                                <div class="rating-labels">
+                                    <div class="rating-label small">{{ _("Unacceptable") }}</div>
+                                    <div class="rating-label-ar small text-muted">{{ _("غير مقبول") }}</div>
+                                </div>
+                            </div>
+                            <div class="rating-item text-center">
+                                <div class="rating-number fw-bold text-warning">2</div>
+                                <div class="rating-labels">
+                                    <div class="rating-label small">{{ _("Acceptable") }}</div>
+                                    <div class="rating-label-ar small text-muted">{{ _("مقبول") }}</div>
+                                </div>
+                            </div>
+                            <div class="rating-item text-center">
+                                <div class="rating-number fw-bold text-info">3</div>
+                                <div class="rating-labels">
+                                    <div class="rating-label small">{{ _("Good") }}</div>
+                                    <div class="rating-label-ar small text-muted">{{ _("جيد") }}</div>
+                                </div>
+                            </div>
+                            <div class="rating-item text-center">
+                                <div class="rating-number fw-bold text-primary">4</div>
+                                <div class="rating-labels">
+                                    <div class="rating-label small">{{ _("Very Good") }}</div>
+                                    <div class="rating-label-ar small text-muted">{{ _("جيد جداً") }}</div>
+                                </div>
+                            </div>
+                            <div class="rating-item text-center">
+                                <div class="rating-number fw-bold text-success">5</div>
+                                <div class="rating-labels">
+                                    <div class="rating-label small">{{ _("Excellent") }}</div>
+                                    <div class="rating-label-ar small text-muted">{{ _("ممتاز") }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% for question in rating_questions %}
+                    <div class="rating-question mb-4 p-3 border rounded">
+                        <label class="form-label fw-bold">{{ question.label }} <span class="text-danger">*</span></label>
+                        
+                        <!-- Star Rating (custom spans) -->
+                        <div class="rating-stars mb-2" data-field="{{ question.field }}">
+                            {% for i in range(1, 6) %}
+                            <span class="star" data-value="{{ i }}">&#9733;</span>
+                            {% endfor %}
+                        </div>
+                        
+                        <!-- Hidden value used for reliable submission/validation -->
+                        <input type="hidden" class="rating-hidden" name="rating_{{ question.field }}" value="">
+                        
+                        <div class="rating-text text-muted small mb-2"></div>
+                        
+                        <!-- Notes -->
+                        <input type="text" 
+                               class="form-control form-control-sm" 
+                               id="{{ question.field }}_notes"
+                               name="{{ question.field }}_notes"
+                               placeholder="{{ _('Additional comments (optional)') }}">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Dissatisfaction Section -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0"><i class="fa fa-exclamation-triangle"></i> {{ _("Areas for Improvement") }}</h5>
+                </div>
+                <div class="card-body">
+                    <label for="dissatisfaction_reasons" class="form-label">
+                        {{ _("If your satisfaction level is less than expected, please tell us why:") }}
+                    </label>
+                    <textarea class="form-control" 
+                              id="dissatisfaction_reasons" 
+                              name="dissatisfaction_reasons" 
+                              rows="4"
+                              placeholder="{{ _('Please share any concerns or issues...') }}"></textarea>
+                </div>
+            </div>
+
+            <!-- Suggestions Section -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fa fa-lightbulb-o"></i> {{ _("Your Suggestions") }}</h5>
+                </div>
+                <div class="card-body">
+                    <label for="suggestions" class="form-label">
+                        {{ _("How can we improve our services?") }}
+                    </label>
+                    <textarea class="form-control" 
+                              id="suggestions" 
+                              name="suggestions" 
+                              rows="4"
+                              placeholder="{{ _('Share your ideas and suggestions...') }}"></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mb-5">
+                <button type="submit" class="btn btn-primary btn-lg px-5" id="submit-btn">
+                    <i class="fa fa-paper-plane"></i> {{ _("Submit Feedback") }}
+                </button>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="success-message" class="alert alert-success text-center d-none" role="alert">
+            <i class="fa fa-check-circle fa-3x mb-3"></i>
+            <h4>{{ _("Thank You!") }}</h4>
+            <p class="mb-0">{{ _("Your feedback has been submitted successfully.") }}</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+/* Base font family with Cairo */
+body, .satisfaction-form-container {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.satisfaction-form-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* RTL/LTR specific styles */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] .rating-stars {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .btn {
+    margin-left: 0.5rem;
+    margin-right: 0;
+}
+
+[dir="rtl"] .me-2 {
+    margin-left: 0.5rem !important;
+    margin-right: 0 !important;
+}
+
+[dir="ltr"] {
+    text-align: left;
+}
+
+/* Language switcher styling */
+.language-switcher {
+    direction: ltr; /* Always LTR for language buttons */
+}
+
+.rating-question {
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.rating-question:hover {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.rating-stars {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-start;
+}
+
+[dir="rtl"] .rating-stars {
+    justify-content: flex-end;
+}
+
+.star {
+    cursor: pointer;
+    font-size: 2rem;
+    color: #ddd;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.star.hover,
+.star.selected {
+    color: #ffc107;
+}
+
+.star.hover {
+    transform: scale(1.1);
+}
+
+.rating-text {
+    min-height: 20px;
+    font-weight: 500;
+}
+
+.card {
+    border: none;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* RTL card header alignment */
+[dir="rtl"] .card-header {
+    text-align: right;
+}
+
+[dir="rtl"] .card-title {
+    text-align: right;
+}
+
+/* Form elements RTL support */
+[dir="rtl"] .form-label {
+    text-align: right;
+}
+
+[dir="rtl"] .form-control {
+    text-align: right;
+}
+
+[dir="rtl"] .text-center {
+    text-align: center !important;
+}
+
+/* Success message animation */
+#success-message {
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-lg {
+    padding: 15px 50px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-lg:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .star {
+        font-size: 1.5rem;
+    }
+    
+    .satisfaction-form-container {
+        padding: 0 15px;
+    }
+    
+    .btn-lg {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}
+
+/* Rating scale styling */
+.rating-scale {
+    border: 2px solid #e9ecef;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.rating-item {
+    flex: 1;
+    padding: 10px 5px;
+    transition: all 0.3s ease;
+}
+
+.rating-item:hover {
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+}
+
+.rating-number {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.rating-label {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.rating-label-ar {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* RTL adjustments for rating scale */
+[dir="rtl"] .rating-scale {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .rating-label-ar {
+    display: none; /* Hide Arabic labels when in RTL mode */
+}
+
+[dir="ltr"] .rating-label-ar {
+    display: block; /* Show Arabic labels when in LTR mode */
+}
+
+/* Responsive rating scale */
+@media (max-width: 768px) {
+    .rating-scale {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .rating-item {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        padding: 15px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 8px;
+        margin-bottom: 5px;
+    }
+    
+    .rating-number {
+        font-size: 1.8rem;
+        margin-right: 15px;
+        margin-bottom: 0;
+        min-width: 40px;
+    }
+    
+    .rating-labels {
+        flex: 1;
+    }
+    
+    .rating-label {
+        display: block;
+        margin-bottom: 2px;
+    }
+    
+    .rating-label-ar {
+        display: block;
+    }
+    
+    [dir="rtl"] .rating-item {
+        text-align: right;
+    }
+    
+    [dir="rtl"] .rating-number {
+        margin-right: 0;
+        margin-left: 15px;
+    }
+}
+
+/* Arabic typography improvements */
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6 {
+    font-weight: 600;
+}
+
+[dir="rtl"] .lead {
+    font-weight: 400;
+}
+
+/* Better spacing for Arabic text */
+[dir="rtl"] p, [dir="rtl"] .form-label {
+    line-height: 1.8;
+}
+
+[dir="rtl"] .btn {
+    font-weight: 500;
+}
+</style>
+
+<script>
+// Language switching function - define globally
+window.switchLanguage = function(lang) {
+    try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('_lang', lang);
+        window.location.href = url.toString();
+    } catch (e) {
+        // Fallback for older browsers
+        const currentUrl = window.location.href;
+        const separator = currentUrl.includes('?') ? '&' : '?';
+        window.location.href = currentUrl + separator + '_lang=' + lang;
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('satisfaction-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const ratingLabels = {
+        5: '{{ _("Excellent") }}',
+        4: '{{ _("Very Good") }}',
+        3: '{{ _("Good") }}',
+        2: '{{ _("Acceptable") }}',
+        1: '{{ _("Unacceptable") }}'
+    };
+    
+    // Set RTL/LTR and Cairo font
+    const currentLang = '{{ frappe.local.lang or "en" }}';
+    const htmlElement = document.documentElement;
+    const bodyElement = document.body;
+    
+    // Apply Cairo font to body
+    bodyElement.style.fontFamily = "'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    
+    if (currentLang === 'ar') {
+        // Set RTL for Arabic
+        htmlElement.setAttribute('dir', 'rtl');
+        htmlElement.setAttribute('lang', 'ar');
+        bodyElement.classList.add('rtl-layout');
+    } else {
+        // Set LTR for English and other languages
+        htmlElement.setAttribute('dir', 'ltr');
+        htmlElement.setAttribute('lang', 'en');
+        bodyElement.classList.add('ltr-layout');
+    }
+    
+    // Language switcher event listeners
+    const langEnBtn = document.getElementById('lang-en');
+    const langArBtn = document.getElementById('lang-ar');
+    
+    if (langEnBtn) {
+        langEnBtn.addEventListener('click', function() {
+            window.switchLanguage('en');
+        });
+    }
+    
+    if (langArBtn) {
+        langArBtn.addEventListener('click', function() {
+            window.switchLanguage('ar');
+        });
+    }
+    
+    // Highlight current language button
+    if (currentLang === 'ar' && langArBtn) {
+        langArBtn.classList.remove('btn-outline-primary');
+        langArBtn.classList.add('btn-primary');
+    } else if (langEnBtn) {
+        langEnBtn.classList.remove('btn-outline-primary');
+        langEnBtn.classList.add('btn-primary');
+    }
+    
+    // Custom star rating interactions
+    document.querySelectorAll('.rating-stars').forEach(container => {
+        const wrapper = container.parentElement;
+        const hidden = wrapper.querySelector('input.rating-hidden');
+        const textDiv = wrapper.querySelector('.rating-text');
+        
+        function applySelection(val) {
+            hidden.value = String(val);
+            container.dataset.selected = String(val);
+            container.querySelectorAll('.star').forEach(star => {
+                const v = parseInt(star.getAttribute('data-value'));
+                star.classList.toggle('selected', v <= val);
+            });
+            if (textDiv) {
+                textDiv.textContent = `{{ _("Selected:") }} ${ratingLabels[val]}`;
+                textDiv.style.color = val >= 3 ? '#28a745' : '#dc3545';
+            }
+        }
+        
+        container.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('mouseenter', () => {
+                const val = parseInt(star.getAttribute('data-value'));
+                container.querySelectorAll('.star').forEach(s => {
+                    const v = parseInt(s.getAttribute('data-value'));
+                    s.classList.toggle('hover', v <= val);
+                });
+            });
+            star.addEventListener('mouseleave', () => {
+                container.querySelectorAll('.star').forEach(s => s.classList.remove('hover'));
+            });
+            star.addEventListener('click', () => {
+                const val = parseInt(star.getAttribute('data-value'));
+                applySelection(val);
+            });
+        });
+    });
+    
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Custom validation: ensure each rating container has a selected value
+        const missingRatings = Array.from(document.querySelectorAll('.rating-stars'))
+            .filter(c => !c.dataset.selected);
+        if (missingRatings.length > 0) {
+            e.stopPropagation();
+            frappe.msgprint({
+                title: '{{ _("Required Fields") }}',
+                indicator: 'red',
+                message: '{{ _("Please rate all questions before submitting") }}'
+            });
+            return;
+        }
+
+        if (!form.checkValidity()) {
+            e.stopPropagation();
+            form.classList.add('was-validated');
+            
+            frappe.msgprint({
+                title: '{{ _("Required Fields") }}',
+                indicator: 'red',
+                message: '{{ _("Please rate all questions before submitting") }}'
+            });
+            return;
+        }
+        
+        const formData = {
+            token: document.getElementById('token').value
+        };
+        
+        // Collect ratings from star containers to avoid duplicate keys or defaults
+        document.querySelectorAll('.rating-stars').forEach(c => {
+            const field = c.getAttribute('data-field');
+            const val = parseInt(c.dataset.selected || '0');
+            if (val > 0) {
+                formData['rating_' + field] = String(val);
+            }
+        });
+        
+        // Collect notes
+        document.querySelectorAll('input[name$="_notes"]').forEach(input => {
+            if (input.value.trim()) {
+                formData[input.name] = input.value;
+            }
+        });
+        
+        // Collect text areas
+        formData.suggestions = document.getElementById('suggestions').value;
+        formData.dissatisfaction_reasons = document.getElementById('dissatisfaction_reasons').value;
+        
+        // Debug: Log what we're sending to server
+        console.log('Form data being sent:', formData);
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> {{ _("Submitting...") }}';
+        
+        frappe.call({
+            method: 'customer_satisfaction.www.customer_satisfaction.submit_satisfaction_form',
+            args: {
+                data: JSON.stringify(formData)
+            },
+            callback: function(r) {
+                if (r.message && r.message.success) {
+                    form.classList.add('d-none');
+                    document.getElementById('success-message').classList.remove('d-none');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    frappe.msgprint({
+                        title: '{{ _("Error") }}',
+                        indicator: 'red',
+                        message: r.message.message || '{{ _("An error occurred") }}'
+                    });
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa fa-paper-plane"></i> {{ _("Submit Feedback") }}';
+                }
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

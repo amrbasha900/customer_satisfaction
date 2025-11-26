@@ -1,0 +1,421 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{customer}-{company}-{date}",
+ "creation": "2025-10-11 13:59:49.324277",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "column_break_tnns",
+  "date",
+  "customer_details_section",
+  "customer",
+  "customer_name",
+  "is_internal_customer",
+  "column_break_adna",
+  "territory",
+  "mobile",
+  "section_break_hgyp",
+  "product_packaging_cleanliness_and_quality",
+  "product_packaging_cleanliness_and_quality_notes",
+  "state_of_the_products_when_they_reach_you",
+  "state_of_the_products_when_they_reach_you_notes",
+  "meet_required_needs",
+  "meet_required_needs_notes",
+  "meeting_needs_in_a_timely_manner",
+  "meeting_needs_in_a_timely_manner_notes",
+  "distribution_and_collection_system",
+  "distribution_and_collection_system_notes",
+  "speed_of_problem_solving",
+  "speed_of_problem_solving_notes",
+  "column_break_kuot",
+  "product_prices_to_the_consumer",
+  "product_prices_to_the_consumer_notes",
+  "discount_rates_granted_to_you",
+  "discount_rates_granted_to_you_notes",
+  "regular_sales_representative_visits",
+  "regular_sales_representative_visits_notes",
+  "regularity_of_sales_supervisor_visits",
+  "regularity_of_sales_supervisor_visits_notes",
+  "consumer_satisfaction_with_products",
+  "consumer_satisfaction_with_products_notes",
+  "billing_system_and_its_accuracy",
+  "billing_system_and_its_accuracy_notes",
+  "satisfaction_ratings_internal_customer_section",
+  "completion_of_documents_and_data_ent_with_the_goods",
+  "completion_of_documents_and_data_ent_with_the_goods_note",
+  "timely_fulfillment_of_internal_requests",
+  "timely_fulfillment_of_internal_requests_note",
+  "quick_problem_resolution",
+  "quick_problem_resolution_note",
+  "column_break_ijhy",
+  "condition_and_quality_of_the_goods_and_packages_received",
+  "condition_and_quality_of_the_goods_and_packages_received_note",
+  "accessible_support_and_prompt_document_related_communication",
+  "accessible_support_and_prompt_document_communication_note",
+  "suggestions_to_improve_the_service_section",
+  "suggestions",
+  "dis",
+  "dissatisfaction_reasons"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_tnns",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_filter": 1,
+   "in_standard_filter": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_details_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Details"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "customer.is_internal_customer",
+   "fieldname": "is_internal_customer",
+   "fieldtype": "Check",
+   "label": "Is Internal Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_adna",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "customer.territory",
+   "fieldname": "territory",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Territory",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "customer.mobile_no",
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "section_break_hgyp",
+   "fieldtype": "Section Break",
+   "label": "Satisfaction Ratings"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "product_packaging_cleanliness_and_quality",
+   "fieldtype": "Rating",
+   "label": "Product Packaging Cleanliness and Quality",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "product_packaging_cleanliness_and_quality_notes",
+   "fieldtype": "Data",
+   "label": "Product Packaging Cleanliness and Quality Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "state_of_the_products_when_they_reach_you",
+   "fieldtype": "Rating",
+   "label": "State of the Products When They Reach You",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "state_of_the_products_when_they_reach_you_notes",
+   "fieldtype": "Data",
+   "label": "State of the Products When They Reach You Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "meet_required_needs",
+   "fieldtype": "Rating",
+   "label": "Meet Required Needs",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "meet_required_needs_notes",
+   "fieldtype": "Data",
+   "label": "Meet Required Needs Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "meeting_needs_in_a_timely_manner",
+   "fieldtype": "Rating",
+   "label": "Meeting Needs in a Timely Manner",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "meeting_needs_in_a_timely_manner_notes",
+   "fieldtype": "Data",
+   "label": "Meeting Needs in a Timely Manner Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "distribution_and_collection_system",
+   "fieldtype": "Rating",
+   "label": "Distribution and Collection System",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "distribution_and_collection_system_notes",
+   "fieldtype": "Data",
+   "label": "Distribution and Collection System Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "speed_of_problem_solving",
+   "fieldtype": "Rating",
+   "label": "Speed of Problem Solving",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "speed_of_problem_solving_notes",
+   "fieldtype": "Data",
+   "label": "Speed of Problem Solving Notes"
+  },
+  {
+   "fieldname": "column_break_kuot",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "product_prices_to_the_consumer",
+   "fieldtype": "Rating",
+   "label": "Product Prices to The Consumer",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "product_prices_to_the_consumer_notes",
+   "fieldtype": "Data",
+   "label": "Product Prices to The Consumer Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "discount_rates_granted_to_you",
+   "fieldtype": "Rating",
+   "label": "Discount Rates Granted to You",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "discount_rates_granted_to_you_notes",
+   "fieldtype": "Data",
+   "label": "Discount Rates Granted to You Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "regular_sales_representative_visits",
+   "fieldtype": "Rating",
+   "label": "Regular Sales Representative Visits",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "regular_sales_representative_visits_notes",
+   "fieldtype": "Data",
+   "label": "Regular Sales Representative Visits Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "regularity_of_sales_supervisor_visits",
+   "fieldtype": "Rating",
+   "label": "Regularity of Sales Supervisor Visits",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "regularity_of_sales_supervisor_visits_notes",
+   "fieldtype": "Data",
+   "label": "Regularity of Sales Supervisor Visits Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "consumer_satisfaction_with_products",
+   "fieldtype": "Rating",
+   "label": "Consumer Satisfaction with Products",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "consumer_satisfaction_with_products_notes",
+   "fieldtype": "Data",
+   "label": "Consumer Satisfaction with Products Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "billing_system_and_its_accuracy",
+   "fieldtype": "Rating",
+   "label": "Billing System and its Accuracy",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 0"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 0",
+   "fieldname": "billing_system_and_its_accuracy_notes",
+   "fieldtype": "Data",
+   "label": "Billing System and its Accuracy Notes"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "satisfaction_ratings_internal_customer_section",
+   "fieldtype": "Section Break",
+   "label": "Satisfaction Ratings (Internal Customer)"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "completion_of_documents_and_data_ent_with_the_goods",
+   "fieldtype": "Rating",
+   "label": "Completion of documents and data ent with the Goods",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "completion_of_documents_and_data_ent_with_the_goods_note",
+   "fieldtype": "Data",
+   "label": "Completion of documents and data ent with the Goods Note"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "timely_fulfillment_of_internal_requests",
+   "fieldtype": "Rating",
+   "label": "Timely fulfillment of internal requests",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "timely_fulfillment_of_internal_requests_note",
+   "fieldtype": "Data",
+   "label": "Timely fulfillment of internal requests note"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "quick_problem_resolution",
+   "fieldtype": "Rating",
+   "label": "Quick problem resolution",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "quick_problem_resolution_note",
+   "fieldtype": "Data",
+   "label": "Quick problem resolution note"
+  },
+  {
+   "fieldname": "column_break_ijhy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "condition_and_quality_of_the_goods_and_packages_received",
+   "fieldtype": "Rating",
+   "label": "Condition and Quality of the Goods and Packages Received",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "condition_and_quality_of_the_goods_and_packages_received_note",
+   "fieldtype": "Data",
+   "label": "Condition and quality of the goods and packages received Note"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "accessible_support_and_prompt_document_related_communication",
+   "fieldtype": "Rating",
+   "label": "Accessible support and prompt document related communication",
+   "mandatory_depends_on": "eval:doc.is_internal_customer == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_internal_customer == 1",
+   "fieldname": "accessible_support_and_prompt_document_communication_note",
+   "fieldtype": "Data",
+   "label": "Accessible support and prompt document communication note"
+  },
+  {
+   "fieldname": "suggestions_to_improve_the_service_section",
+   "fieldtype": "Section Break",
+   "label": "Suggestions to improve the service"
+  },
+  {
+   "fieldname": "suggestions",
+   "fieldtype": "Small Text",
+   "label": "Suggestions"
+  },
+  {
+   "fieldname": "dis",
+   "fieldtype": "Section Break",
+   "label": "If your satisfaction level or our services are less than the required level, what are the reasons?"
+  },
+  {
+   "fieldname": "dissatisfaction_reasons",
+   "fieldtype": "Small Text",
+   "label": "Dissatisfaction Reasons"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-11 13:59:49.324277",
+ "modified_by": "Administrator",
+ "module": "Customer Satisfaction",
+ "name": "Export Customer Satisfaction",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
